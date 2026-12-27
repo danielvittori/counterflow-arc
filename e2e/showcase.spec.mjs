@@ -11,6 +11,11 @@ test('read-only Mainnet walkthrough and receipt export', async ({ page }, testIn
   }
   const errors = []
   page.on('pageerror', (e) => errors.push(e.message))
+  page.on('console', (m) => {
+    if (m.type() === 'error' && /Content Security Policy/i.test(m.text())) {
+      errors.push('Browser blocked a resource under the Content Security Policy')
+    }
+  })
   await page.goto('/?network=mainnet')
   await capture('home')
   await page.getByRole('button', { name: 'Replay a swap' }).click()
