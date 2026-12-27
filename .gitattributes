@@ -1,0 +1,6 @@
+* text=auto
+*.sol text eol=lf
+*.mjs text eol=lf
+*.webp binary
+*.png binary
+*.mp4 binary

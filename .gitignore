@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+.local/
+.vercel/
+node_modules/
+dist/
+generated/
+public/verify/
+playwright-report/
+test-results/
+*.log
+*.pem
+*.key
+.npmrc

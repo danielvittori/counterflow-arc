@@ -1,0 +1,46 @@
+{
+  "name": "counterflow-arc",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "contracts": "node scripts/compile.mjs",
+    "dev": "npm run contracts && vite --host 127.0.0.1",
+    "preview": "vite preview --host 127.0.0.1",
+    "build": "npm run contracts && tsc --noEmit && vite build",
+    "test": "npm run contracts && node --test tests/*.test.mjs",
+    "test:arc": "npm run contracts && node scripts/check-arc.mjs",
+    "test:e2e": "playwright test",
+    "verify": "npm run contracts && node scripts/verify.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.2.0",
+    "@fontsource-variable/manrope": "^5.2.0",
+    "@fontsource/ibm-plex-mono": "^5.2.0",
+    "ethers": "^6.17.0",
+    "lucide-react": "^1.89.0",
+    "qrcode-generator": "2.0.4",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.0.0",
+    "ganache": "^7.9.2",
+    "prettier": "^3.6.2",
+    "solc": "0.8.30",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.2"
+  },
+  "overrides": {
+    "solc": {
+      "tmp": "0.2.7"
+    }
+  }
+}
